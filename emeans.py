@@ -5,11 +5,11 @@ from faiss.contrib.e_means import NumpyEmeans
 
 from metriques import calcula_mse, calcula_ari, calcula_silueta
 
-def executa_emeans(x, etiquetes_reals, k, centroides_inicials, n_epocas, llavor=42):
-    """Entrena l'e-means durant n_epocas èpoques i retorna les mètriques.
+def executa_emeans(x, etiquetes_reals, k, centroides_inicials, n_epoques=5, llavor=42, llei_lots='throughput'):
+    """Entrena l'e-means durant n_epoques èpoques i retorna les mètriques.
 
-    L'e-means necessita saber d'entrada quantes èpoques fara; li passarem
-    les mateixes que ha necessitat el k-means per convergir.
+    L'e-means necessita saber d'entrada quantes èpoques farà; li passarem
+    un pressupost reduït d'èpoques (o 5 per defecte).
     """
     n_caracteristiques = x.shape[1]
     centroides_init = np.asarray(centroides_inicials, dtype='float32')
@@ -18,6 +18,7 @@ def executa_emeans(x, etiquetes_reals, k, centroides_inicials, n_epocas, llavor=
         n_caracteristiques,
         k,
         nepochs=n_epoques,
+        batch_law=llei_lots,
         seed=llavor,
         verbose=False,
         capture_assignments=False,

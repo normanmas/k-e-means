@@ -2,7 +2,7 @@
 import time
 from sklearn.cluster import KMeans
 
-from metriques import calcula_mse, calcula_ari, calcula_silueta, mesura_temps
+from metriques import calcula_mse, calcula_ari, calcula_silueta
 
 def executa_kmeans(x, etiquetes_reals, k, centroides_inicials):
     inici = time.perf_counter()
@@ -10,6 +10,7 @@ def executa_kmeans(x, etiquetes_reals, k, centroides_inicials):
         n_clusters=k,
         # Mateixos centroides inicials que al emeans
         init=centroides_inicials,
+        n_init=1,
         random_state=42,
         )
     etiquetes = model.fit_predict(x)

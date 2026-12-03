@@ -9,6 +9,7 @@ class Escenari:
     n_mostres: int
     n_caracteristiques: int
     n_clusters: int
+    desviacio: float = 1.0
 
 # Crear la funció per crear el joc de dades sintètic
 def generar_dades(escenari: Escenari):
@@ -16,8 +17,8 @@ def generar_dades(escenari: Escenari):
         n_samples=escenari.n_mostres,             # Nombre de punts
         n_features=escenari.n_caracteristiques,   # Dimensions de cada punt
         centers=escenari.n_clusters,              # nombre de clústers reals
-        cluster_std=1.0,                          # Desviació del grup
-        random_state=42,                          # llavor fixa per generar sempre le s mateixes dades
+        cluster_std=escenari.desviacio,           # Desviació del grup
+        random_state=42,                          # llavor fixa per generar sempre les mateixes dades
         return_centers=False
     )
     return x.astype('float32'), etiquetes_reals
@@ -35,6 +36,9 @@ escenaris = [
     Escenari('molt_gran_1m_20_k10', n_mostres=1000000, n_caracteristiques=20, n_clusters=10),
     Escenari('molt_gran_1m_50_k5', n_mostres=1000000, n_caracteristiques=50, n_clusters=5),
     Escenari('molt_gran_1m_50_k10', n_mostres=1000000, n_caracteristiques=50, n_clusters=10),
+    Escenari('dens_100k_64_k300', n_mostres=100000, n_caracteristiques=64, n_clusters=300, desviacio=2.5),
+    Escenari('dens_100k_128_k500', n_mostres=100000, n_caracteristiques=128, n_clusters=500, desviacio=3.0),
+    Escenari('dens_100k_128_k1000', n_mostres=100000, n_caracteristiques=128, n_clusters=1000, desviacio=3.0),
     ]
     
 # Prova
